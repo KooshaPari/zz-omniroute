@@ -7,7 +7,6 @@
 import { isRetiredGitHubCopilotModelId } from "@omniroute/open-sse/config/providers/registry/github/retiredModels.ts";
 
 import { getDbInstance } from "./core";
-import { getProviderConnectionsCount } from "./providerCounts";
 import { type JsonRecord, getKeyValue } from "./models/shared";
 import {
   normalizeSyncedAvailableModels,
@@ -625,7 +624,7 @@ export async function cleanupProviderModelsAfterConnectionDelete(
     providerId,
     connectionId
   );
-  // Inline count (same query as providers.getProviderConnectionsCount) to avoid a
+  // Inline count (same query as providerCounts.getProviderConnectionsCount) to avoid a
   // models -> providers -> providers/deletion -> models import cycle.
   const countRow = getDbInstance()
     .prepare("SELECT count(*) as cnt FROM provider_connections WHERE provider = @provider")
